@@ -1,0 +1,11 @@
+# design-mcp: node test and build (GitHub nodejs.yml runs node 22.x; same major here).
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "push"
+stages: [test]
+
+include:
+  - component: $CI_SERVER_FQDN/reaphq/ci-templates/node-ci@1.0.0
+    inputs:
+      reaphq_registry: none
+      scripts: ["test", "build"]
